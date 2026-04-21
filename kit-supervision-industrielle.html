@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AriesGear — Présentation du Kit Supervision Industrielle</title>
+    <meta name="description" content="Présentation détaillée du kit Supervision Industrielle par AriesGear : composition, usages, persona cible et conditions." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+          --background: #faf7f2;
+          --foreground: #14171f;
+          --muted: #e8e3d8;
+          --muted-foreground: #6b7280;
+          --border: #d8d4ca;
+          --accent: #d9542b;
+          --accent-foreground: #ffffff;
+          --card: #ffffff;
+
+          --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+          --font-serif: 'Instrument Serif', Georgia, serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html, body {
+          background: var(--background);
+          color: var(--foreground);
+          font-family: var(--font-sans);
+          font-weight: 400;
+          line-height: 1.6;
+          -webkit-font-smoothing: antialiased;
+          -moz-osx-font-smoothing: grayscale;
+        }
+
+        img { max-width: 100%; display: block; }
+
+        h1, h2, h3, h4 { font-family: var(--font-sans); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+        .serif-italic { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; color: var(--accent); }
+        .label-mono {
+          font-size: 10px;
+          text-transform: uppercase;
+          letter-spacing: 0.3em;
+          color: var(--muted-foreground);
+          font-weight: 500;
+        }
+        .label-mono.accent { color: var(--accent); }
+
+        .page {
+          width: 210mm;
+          min-height: 297mm;
+          margin: 0 auto 12mm;
+          padding: 22mm 18mm;
+          background: var(--background);
+          position: relative;
+          page-break-after: always;
+          overflow: hidden;
+        }
+        .page:last-child { page-break-after: auto; margin-bottom: 0; }
+
+        .doc-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding-bottom: 14px;
+          border-bottom: 1px solid var(--border);
+          margin-bottom: 28px;
+        }
+        .logo {
+          font-size: 16px;
+          font-weight: 900;
+          letter-spacing: 0.06em;
+          text-transform: uppercase;
+        }
+        .logo span { color: var(--accent); }
+        .doc-meta {
+          text-align: right;
+          font-size: 10px;
+          letter-spacing: 0.2em;
+          text-transform: uppercase;
+          color: var(--muted-foreground);
+        }
+
+        .doc-footer {
+          position: absolute;
+          bottom: 10mm;
+          left: 18mm;
+          right: 18mm;
+          display: flex;
+          justify-content: space-between;
+          font-size: 9px;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+          color: var(--muted-foreground);
+          border-top: 1px solid var(--border);
+          padding-top: 8px;
+        }
+
+        .cover {
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          min-height: calc(297mm - 44mm);
+        }
+        .cover-top { padding-top: 8mm; }
+        .cover-ref {
+          font-size: 11px;
+          letter-spacing: 0.3em;
+          text-transform: uppercase;
+          color: var(--muted-foreground);
+          margin-bottom: 18px;
+        }
+        .cover-title {
+          font-size: 64px;
+          line-height: 0.95;
+          max-width: 95%;
+        }
+        .cover-title .serif-italic { font-size: 64px; display: block; }
+        .cover-tagline {
+          margin-top: 28px;
+          max-width: 380px;
+          font-size: 14px;
+          color: #4a4f5c;
+          line-height: 1.7;
+        }
+        .cover-image {
+          margin-top: 28px;
+          width: 100%;
+          height: 95mm;
+          background: #1a1d24;
+          position: relative;
+          overflow: hidden;
+        }
+        .cover-image img { width: 100%; height: 100%; object-fit: cover; }
+        .cover-image .placeholder {
+          position: absolute; inset: 0;
+          display: flex; align-items: center; justify-content: center;
+          color: rgba(255,255,255,0.45);
+          font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+        }
+        .cover-bottom {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 16px;
+          margin-top: 24px;
+          padding-top: 16px;
+          border-top: 1px solid var(--border);
+        }
+        .cover-bottom .stat .label-mono { display: block; margin-bottom: 6px; }
+        .cover-bottom .stat .value { font-size: 18px; font-weight: 800; letter-spacing: -0.01em; }
+
+        section.block { margin-bottom: 36px; }
+        .section-head {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-end;
+          margin-bottom: 18px;
+          gap: 24px;
+        }
+        .section-title { font-size: 28px; line-height: 1.1; max-width: 70%; }
+        .section-title .serif-italic { display: inline; font-size: 28px; }
+        .section-intro {
+          font-size: 12px;
+          color: var(--muted-foreground);
+          max-width: 280px;
+          text-align: right;
+          line-height: 1.7;
+        }
+
+        .lead {
+          font-size: 14px;
+          line-height: 1.8;
+          color: #2a2e38;
+          max-width: 95%;
+        }
+
+        .persona {
+          display: grid;
+          grid-template-columns: 1.4fr 1fr;
+          gap: 0;
+          border: 1px solid var(--border);
+          background: var(--card);
+        }
+        .persona-body { padding: 28px 26px; }
+        .persona-name {
+          font-size: 22px;
+          margin-bottom: 4px;
+        }
+        .persona-role {
+          font-size: 12px;
+          letter-spacing: 0.2em;
+          text-transform: uppercase;
+          color: var(--accent);
+          margin-bottom: 18px;
+        }
+        .persona-desc { font-size: 13px; line-height: 1.8; color: #2a2e38; margin-bottom: 18px; }
+        .persona-list { list-style: none; padding: 0; margin: 0; }
+        .persona-list li {
+          font-size: 12px;
+          padding: 8px 0;
+          border-top: 1px solid var(--border);
+          display: flex;
+          gap: 12px;
+        }
+        .persona-list li:first-child { border-top: 0; }
+        .persona-list li::before {
+          content: "→";
+          color: var(--accent);
+          font-weight: 600;
+          flex-shrink: 0;
+        }
+        .persona-aside {
+          background: var(--foreground);
+          color: var(--background);
+          padding: 28px 26px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+        }
+        .persona-aside .label-mono { color: rgba(250,247,242,0.5); }
+        .persona-aside h4 {
+          font-size: 15px;
+          margin: 12px 0 18px;
+          color: var(--background);
+          line-height: 1.4;
+        }
+        .persona-aside p {
+          font-size: 12px;
+          line-height: 1.8;
+          color: rgba(250,247,242,0.7);
+        }
+
+        .reasons {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 12px;
+        }
+        .reason {
+          border: 1px solid var(--border);
+          padding: 22px 20px;
+          background: var(--card);
+        }
+        .reason .num {
+          font-size: 28px;
+          font-weight: 900;
+          color: var(--accent);
+          letter-spacing: -0.02em;
+          margin-bottom: 10px;
+        }
+        .reason h4 { font-size: 14px; margin-bottom: 8px; }
+        .reason p { font-size: 12px; line-height: 1.7; color: #4a4f5c; }
+
+        .kit-hero {
+            width: 100%;
+            height: 100%;
+            background: #1a1d24;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+                    }
+        .kit-hero img { width: 100%; height: 100%; object-fit: cover; display:block;}
+        .kit-hero .placeholder {
+          position: absolute; inset: 0;
+          display: flex; align-items: center; justify-content: center;
+          color: rgba(255,255,255,0.45);
+          font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+        }
+        .kit-hero-caption {
+          display: flex; justify-content: space-between;
+          font-size: 10px;
+          letter-spacing: 0.2em;
+          text-transform: uppercase;
+          color: var(--muted-foreground);
+        }
+
+        .product {
+          display: grid;
+          grid-template-columns: 60mm 1fr 22mm;
+          gap: 18px;
+          padding: 18px 0;
+          border-top: 1px solid var(--border);
+          page-break-inside: avoid;
+          break-inside: avoid;
+        }
+        .product:first-of-type { border-top: 0; }
+        .product-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e5e5e5;
+        }
+        .product-img img { width: 100%; height: 100%; object-fit: cover;display: block; }
+        .product-img .placeholder {
+          position: absolute; inset: 0;
+          display: flex; align-items: center; justify-content: center;
+          color: var(--muted-foreground);
+          font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+        }
+        .product-body .ref {
+          font-size: 10px;
+          letter-spacing: 0.25em;
+          text-transform: uppercase;
+          color: var(--accent);
+          margin-bottom: 6px;
+        }
+        .product-body h3 {
+          font-size: 18px;
+          margin-bottom: 8px;
+        }
+        .product-body p {
+          font-size: 12px;
+          line-height: 1.7;
+          color: #2a2e38;
+          margin-bottom: 10px;
+        }
+        .product-body .meta {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px 16px;
+          font-size: 10px;
+          letter-spacing: 0.15em;
+          text-transform: uppercase;
+          color: var(--muted-foreground);
+        }
+        .product-body .meta strong { color: var(--foreground); font-weight: 700; }
+        .product-qty {
+          text-align: right;
+          border-left: 1px solid var(--border);
+          padding-left: 14px;
+        }
+        .product-qty .label-mono { display: block; margin-bottom: 6px; }
+        .product-qty .value {
+          font-size: 36px;
+          font-weight: 900;
+          letter-spacing: -0.03em;
+          line-height: 1;
+        }
+        .product-qty .unit {
+          font-size: 10px;
+          letter-spacing: 0.2em;
+          text-transform: uppercase;
+          color: var(--muted-foreground);
+          margin-top: 4px;
+        }
+
+        .recap {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 0;
+          border: 1px solid var(--border);
+          margin-top: 24px;
+        }
+        .recap-cell { padding: 22px 24px; border-right: 1px solid var(--border); }
+        .recap-cell:last-child { border-right: 0; }
+        .recap-cell .label-mono { display: block; margin-bottom: 8px; }
+        .recap-cell .value { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+        .recap-cell .note { font-size: 11px; color: var(--muted-foreground); margin-top: 6px; }
+
+        .legal {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 24px;
+          margin-top: 12px;
+        }
+        .legal-block h4 {
+          font-size: 12px;
+          letter-spacing: 0.2em;
+          text-transform: uppercase;
+          margin-bottom: 10px;
+          color: var(--accent);
+        }
+        .legal-block p,
+        .legal-block li {
+          font-size: 11px;
+          line-height: 1.7;
+          color: #2a2e38;
+        }
+        .legal-block ul { padding-left: 16px; margin-top: 4px; }
+
+        .signature {
+          margin-top: 28px;
+          padding: 22px 24px;
+          background: var(--foreground);
+          color: var(--background);
+        }
+        .signature .label-mono { color: rgba(250,247,242,0.5); }
+        .signature h3 {
+          font-size: 22px;
+          margin: 8px 0 6px;
+          color: var(--background);
+        }
+        .signature .serif-italic { color: #f0a987; }
+        .signature p {
+          font-size: 12px;
+          color: rgba(250,247,242,0.7);
+          max-width: 440px;
+          line-height: 1.7;
+        }
+        .signature-row {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-end;
+          gap: 24px;
+          margin-top: 18px;
+        }
+        .signature-row .contact {
+          font-size: 11px;
+          letter-spacing: 0.15em;
+          text-transform: uppercase;
+          color: rgba(250,247,242,0.85);
+          text-align: right;
+          line-height: 1.9;
+        }
+
+        @page { size: A4; margin: 0; }
+        @media print {
+          html, body { background: #fff; }
+          .page { margin: 0; box-shadow: none; }
+          .toolbar { display: none !important; }
+        }
+
+        .toolbar {
+          position: fixed;
+          top: 12px; right: 12px;
+          z-index: 50;
+          display: flex; gap: 8px;
+        }
+        .toolbar button {
+          font-family: var(--font-sans);
+          font-size: 10px;
+          letter-spacing: 0.2em;
+          text-transform: uppercase;
+          font-weight: 600;
+          padding: 10px 16px;
+          background: var(--foreground);
+          color: var(--background);
+          border: 0;
+          cursor: pointer;
+        }
+        .toolbar button:hover { background: var(--accent); }
+    </style>
+</head>
+<body>
+
+<div class="toolbar">
+    <button onclick="window.print()">Exporter en PDF</button>
+</div>
+
+<!-- PAGE 1 -->
+<article class="page">
+    <header class="doc-header">
+        <div class="logo">Aries<span>Gear</span></div>
+        <div class="doc-meta">
+            Présentation de kit · Réf. <strong>KIT-PEL-03</strong> · 20 avril 2026
+        </div>
+    </header>
+
+    <div class="cover">
+        <div class="cover-top">
+            <div class="cover-ref">Kit professionnel · Supervision industrielle</div>
+            <h1 class="cover-title">
+                Supervision Industrielle
+                <span class="serif-italic">une dotation pensée pour le terrain.</span>
+            </h1>
+            <p class="cover-tagline">
+                Une sélection cohérente de textile, chaussures et accessoires,
+                adaptée à <strong>un chef d’équipe maintenance ou superviseur de site</strong>.
+                Pensée pour accompagner un rôle d’encadrement mobile, entre présence terrain,
+                déplacements inter-zones et image professionnelle plus statutaire.
+            </p>
+
+            <div class="cover-image">
+                <div class="placeholder">Photo de couverture du kit</div>
+            </div>
+        </div>
+
+        <div class="cover-bottom">
+            <div class="stat">
+                <span class="label-mono">Composition</span>
+                <span class="value">6 références</span>
+            </div>
+            <div class="stat">
+                <span class="label-mono">Métier ciblé</span>
+                <span class="value">Supervision / maintenance</span>
+            </div>
+            <div class="stat">
+                <span class="label-mono">Délai indicatif</span>
+                <span class="value">Sur devis</span>
+            </div>
+        </div>
+    </div>
+
+    <footer class="doc-footer">
+        <span>AriesGear — Équipementier B2B</span>
+        <span>Page 01</span>
+    </footer>
+</article>
+
+<!-- PAGE 2 -->
+<article class="page">
+    <header class="doc-header">
+        <div class="logo">Aries<span>Gear</span></div>
+        <div class="doc-meta">Supervision Industrielle · Réf. KIT-PEL-03</div>
+    </header>
+
+    <section class="block">
+        <div class="section-head">
+            <h2 class="section-title">
+                Le kit en
+                <span class="serif-italic">quelques mots.</span>
+            </h2>
+            <p class="section-intro">
+                Une dotation construite à partir d'un usage réel,
+                pas d'une fiche catalogue.
+            </p>
+        </div>
+        <p class="lead">
+            Le kit Supervision Industrielle a été pensé pour les profils qui
+            encadrent, coordonnent et se déplacent entre plusieurs zones d’un site
+            industriel. Il s’adresse à des responsables qui alternent présence terrain,
+            échanges avec les équipes, supervision d’interventions et déplacements
+            entre zones techniques, production et logistique. La sélection privilégie
+            une tenue plus sobre et plus structurée visuellement, tout en conservant
+            la mobilité, la résistance d’usage et la protection météo nécessaires à
+            une activité de terrain prolongée.
+        </p>
+    </section>
+
+    <section class="block">
+        <div class="section-head">
+            <h2 class="section-title">
+                À qui ce kit
+                <span class="serif-italic">s'adresse.</span>
+            </h2>
+            <p class="section-intro">
+                Profil cible identifié et besoins associés.
+            </p>
+        </div>
+
+        <div class="persona">
+            <div class="persona-body">
+                <p class="label-mono accent">Persona</p>
+                <h3 class="persona-name">Chef d’équipe maintenance / superviseur de site</h3>
+                <div class="persona-role">Encadrement · Industrie bois-énergie</div>
+                <p class="persona-desc">
+                    Ce profil pilote ou supervise les opérations au quotidien, circule
+                    entre plusieurs espaces de travail et conserve une présence terrain
+                    réelle auprès des équipes. Il doit pouvoir se déplacer facilement,
+                    rester à l’aise sur de longues amplitudes et conserver une image
+                    plus statutaire dans ses interactions internes et externes. Son
+                    équipement doit donc trouver un équilibre entre présentation,
+                    confort, protection légère contre les intempéries et robustesse.
+                </p>
+                <ul class="persona-list">
+                    <li>Alternance entre encadrement, terrain et zones techniques</li>
+                    <li>Besoin d’une tenue plus propre et plus structurée visuellement</li>
+                    <li>Déplacements fréquents entre plusieurs espaces du site</li>
+                    <li>Confort nécessaire sur de longues amplitudes avec météo variable</li>
+                </ul>
+            </div>
+            <aside class="persona-aside">
+                <div>
+                    <p class="label-mono">Pourquoi ce kit pour lui</p>
+                    <h4>Une dotation polyvalente qui renforce l’image d’encadrement sans sortir du terrain.</h4>
+                </div>
+                <p>
+                    Ce kit apporte une réponse cohérente à un rôle charnière. Il permet
+                    d’être crédible face aux équipes, à l’aise en déplacement et mieux
+                    protégé dans un environnement industriel variable, tout en évitant
+                    une tenue trop marquée ou trop technique visuellement.
+                </p>
+            </aside>
+        </div>
+    </section>
+
+    <section class="block">
+        <div class="section-head">
+            <h2 class="section-title">
+                Pourquoi cette
+                <span class="serif-italic">sélection.</span>
+            </h2>
+            <p class="section-intro">
+                Trois raisons concrètes qui justifient la composition.
+            </p>
+        </div>
+        <div class="reasons">
+            <div class="reason">
+                <div class="num">01</div>
+                <h4>Image plus statutaire</h4>
+                <p>Le polo, le pantalon sobre et la chaussure basse renforcent la lisibilité d’un profil d’encadrement sans perdre la logique terrain.</p>
+            </div>
+            <div class="reason">
+                <div class="num">02</div>
+                <h4>Polyvalence quotidienne</h4>
+                <p>La veste légère imperméable, la ceinture et les chaussures permettent d’accompagner les déplacements inter-zones et les changements de conditions.</p>
+            </div>
+            <div class="reason">
+                <div class="num">03</div>
+                <h4>Confort de mobilité</h4>
+                <p>La composition favorise une tenue facile à porter sur de longues amplitudes, adaptée à un rôle qui bouge beaucoup tout en représentant l’entreprise.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="doc-footer">
+        <span>AriesGear — Présentation confidentielle</span>
+        <span>Page 02</span>
+    </footer>
+</article>
+
+<!-- PAGE 3 -->
+<article class="page">
+    <header class="doc-header">
+        <div class="logo">Aries<span>Gear</span></div>
+        <div class="doc-meta">Supervision Industrielle · Vue d'ensemble</div>
+    </header>
+
+    <section class="block">
+        <div class="section-head">
+            <h2 class="section-title">
+                Le kit
+                <span class="serif-italic">en situation.</span>
+            </h2>
+            <p class="section-intro">
+                Visualisation du kit complet porté, en environnement représentatif.
+            </p>
+        </div>
+
+        <div class="kit-hero">
+            <img src="assets/kit-supervision-industrielle-personna.png" alt="Personna kit supervision industrielle">
+        </div>
+        <div class="kit-hero-caption">
+            <span>Kit Supervision Industrielle — composition complète</span>
+            <span>Photographie indicative</span>
+        </div>
+    </section>
+
+    <footer class="doc-footer">
+        <span>AriesGear — Présentation confidentielle</span>
+        <span>Page 03</span>
+    </footer>
+</article>
+
+<!-- PAGE 4 -->
+<article class="page">
+    <header class="doc-header">
+        <div class="logo">Aries<span>Gear</span></div>
+        <div class="doc-meta">Supervision Industrielle · Composition</div>
+    </header>
+
+    <section class="block">
+        <div class="section-head">
+            <h2 class="section-title">
+                Composition
+                <span class="serif-italic">détaillée.</span>
+            </h2>
+            <p class="section-intro">
+                L'ensemble des références qui constituent ce kit, avec quantités unitaires par dotation.
+            </p>
+        </div>
+
+        <div class="product">
+            <div class="product-img">
+                <img src="assets/Polo-tactique-A10-Equipment-Instructor.jpg" alt="Polo tactique A10">
+            </div>
+            <div class="product-body">
+                <div class="ref">Réf. 2.2</div>
+                <h3>Polo Instructor</h3>
+                <p>
+                    Polo A10 Equipment léger et respirant, conçu pour un usage actif
+                    quotidien. Il apporte une présentation plus soignée qu’un t-shirt,
+                    ce qui en fait une base cohérente pour un profil d’encadrement mobile.
+                </p>
+                <div class="meta">
+                    <span><strong>Tailles :</strong> S à XXL</span>
+                    <span><strong>Coloris :</strong> Noir / Vert olive</span>
+                    <span><strong>Marque :</strong> A10 Equipment</span>
+                </div>
+            </div>
+            <div class="product-qty">
+                <span class="label-mono">Quantité</span>
+                <div class="value">×1</div>
+                <div class="unit">par dotation</div>
+            </div>
+        </div>
+
+        <div class="product">
+            <div class="product-img">
+                <img src="assets/Veste-Pentagon-MONLITE.png" alt="Veste Pentahon Monlite">
+            </div>
+            <div class="product-body">
+                <div class="ref">Réf. 2.7</div>
+                <h3>Veste Monlite</h3>
+                <p>
+                    Veste Pentagon légère, imperméable et respirante, avec ventilation
+                    sous les bras et poches pratiques. Elle accompagne efficacement un
+                    responsable qui circule beaucoup et doit rester à l’aise sous météo variable.
+                </p>
+                <div class="meta">
+                    <span><strong>Tailles :</strong> S à XXL</span>
+                    <span><strong>Coloris :</strong> Coyote / Gris / Vert olive</span>
+                    <span><strong>Marque :</strong> Pentagon</span>
+                </div>
+            </div>
+            <div class="product-qty">
+                <span class="label-mono">Quantité</span>
+                <div class="value">×1</div>
+                <div class="unit">par dotation</div>
+            </div>
+        </div>
+
+        <div class="product">
+            <div class="product-img">
+                <img src="assets/Pantalon-Pentagon-ARIS.jpg" alt="Pantalon Pentagon Aris">
+            </div>
+            <div class="product-body">
+                <div class="ref">Réf. 2.14</div>
+                <h3>Pantalon Aris</h3>
+                <p>
+                    Pantalon Pentagon alliant mobilité, confort et résistance, avec
+                    poches cargo discrètes et traitement déperlant. Son aspect plus
+                    sobre visuellement le rend particulièrement adapté à un rôle de supervision.
+                </p>
+                <div class="meta">
+                    <span><strong>Tailles :</strong> 40/32 à 46/34</span>
+                    <span><strong>Coloris :</strong> Coyote / Noir</span>
+                    <span><strong>Marque :</strong> Pentagon</span>
+                </div>
+            </div>
+            <div class="product-qty">
+                <span class="label-mono">Quantité</span>
+                <div class="value">×1</div>
+                <div class="unit">par dotation</div>
+            </div>
+        </div>
+
+        <div class="product">
+            <div class="product-img">
+                <img src="assets/Chaussures-AKU-Tactical-Sentinel-Low.png" alt="Chaussures AKU Tactical Sentinel Low">
+            </div>
+            <div class="product-body">
+                <div class="ref">Réf. 3.5</div>
+                <h3>Sentinel Low Gore-Tex</h3>
+                <p>
+                    Chaussure AKU Tactical basse, polyvalente et adaptée aux environnements
+                    professionnels exigeants. Elle conserve les bénéfices d’une membrane
+                    Gore-Tex et d’une conception technique, avec une silhouette plus sobre
+                    qu’une chaussure mid.
+                </p>
+                <div class="meta">
+                    <span><strong>Tailles :</strong> 35 à 49</span>
+                    <span><strong>Coloris :</strong> Noir / Coyote</span>
+                    <span><strong>Marque :</strong> AKU Tactical</span>
+                </div>
+            </div>
+            <div class="product-qty">
+                <span class="label-mono">Quantité</span>
+                <div class="value">×1</div>
+                <div class="unit">par dotation</div>
+            </div>
+        </div>
+
+        <div class="product">
+            <div class="product-img">
+                <img src="assets/Ceinture-FS-QR-Standard-Bulldog-Tactical-Gear-2.jpg" alt="Ceinture FS-QR Bulldog Tactical Gear">
+            </div>
+            <div class="product-body">
+                <div class="ref">Réf. 2.15</div>
+                <h3>Ceinture FS QR</h3>
+                <p>
+                    Ceinture Bulldog Tactical Gear avec boucle métallique à dégagement
+                    rapide, réglable et stable. Elle complète la tenue avec une solution
+                    simple, discrète et fonctionnelle au quotidien.
+                </p>
+                <div class="meta">
+                    <span><strong>Taille :</strong> Unique réglable</span>
+                    <span><strong>Coloris :</strong> Noir / Coyote / Vert olive</span>
+                    <span><strong>Marque :</strong> Bulldog Tactical Gear</span>
+                </div>
+            </div>
+            <div class="product-qty">
+                <span class="label-mono">Quantité</span>
+                <div class="value">×1</div>
+                <div class="unit">par dotation</div>
+            </div>
+        </div>
+
+        <div class="product">
+            <div class="product-img">
+                <img src="assets/Chaussettes-Mil-Tec-Coolmax-Mid-2.jpg" alt="Chaussettes Mil-Tec Coolmax-Mid">
+            </div>
+            <div class="product-body">
+                <div class="ref">Réf. 3.16</div>
+                <h3>Chaussettes Coolmax Mid</h3>
+                <p>
+                    Chaussettes Mil-Tec légères et respirantes, avec fibre Coolmax®
+                    pour évacuer l’humidité et améliorer le confort de port sur une
+                    journée active. Une base cohérente pour compléter une chaussure basse ou mid.
+                </p>
+                <div class="meta">
+                    <span><strong>Tailles :</strong> 39/41 à 46/48</span>
+                    <span><strong>Coloris :</strong> Coyote / Noir</span>
+                    <span><strong>Marque :</strong> Mil-Tec</span>
+                </div>
+            </div>
+            <div class="product-qty">
+                <span class="label-mono">Quantité</span>
+                <div class="value">×1</div>
+                <div class="unit">par dotation</div>
+            </div>
+        </div>
+
+        <div class="recap">
+            <div class="recap-cell">
+                <span class="label-mono">Total références</span>
+                <div class="value">6 produits</div>
+                <div class="note">par dotation individuelle</div>
+            </div>
+            <div class="recap-cell">
+                <span class="label-mono">Tarif indicatif</span>
+                <div class="value">423,73 € TTC</div>
+                <div class="note">sur la base d'une dotation individuelle</div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="doc-footer">
+        <span>AriesGear — Présentation confidentielle</span>
+        <span>Page 04</span>
+    </footer>
+</article>
+
+<!-- PAGE 5 -->
+<article class="page">
+    <header class="doc-header">
+        <div class="logo">Aries<span>Gear</span></div>
+        <div class="doc-meta">Supervision Industrielle · Conditions</div>
+    </header>
+
+    <section class="block">
+        <div class="section-head">
+            <h2 class="section-title">
+                Conditions & informations
+                <span class="serif-italic">utiles.</span>
+            </h2>
+            <p class="section-intro">
+                Cadre commercial et engagements applicables à cette présentation.
+            </p>
+        </div>
+
+        <div class="legal">
+            <div class="legal-block">
+                <h4>Validité de la présentation</h4>
+                <p>
+                    Cette présentation est fournie à titre indicatif. La composition
+                    du kit peut être ajustée selon le besoin, les tailles, les coloris
+                    et les volumes commandés.
+                </p>
+            </div>
+
+            <div class="legal-block">
+                <h4>Tarifs</h4>
+                <p>
+                    Le tarif présenté correspond à une base unitaire estimative.
+                    Les conditions définitives sont communiquées sur devis nominatif,
+                    avec possibilité d'ajustement selon quantité.
+                </p>
+            </div>
+
+            <div class="legal-block">
+                <h4>Délais & livraison</h4>
+                <p>
+                    Les délais de mise à disposition et de livraison sont communiqués
+                    au moment du devis ou de la commande, selon les références, les
+                    tailles et les quantités retenues.
+                </p>
+            </div>
+
+            <div class="legal-block">
+                <h4>Tailles & variantes</h4>
+                <p>
+                    Les références sont proposées selon les tailles et coloris indiqués
+                    dans le catalogue en vigueur. La disponibilité exacte est confirmée
+                    au moment de l'établissement du devis.
+                </p>
+            </div>
+
+            <div class="legal-block">
+                <h4>Personnalisation</h4>
+                <p>
+                    La personnalisation textile peut être étudiée sur demande selon les
+                    références concernées, la technique retenue et les quantités.
+                </p>
+            </div>
+
+            <div class="legal-block">
+                <h4>Garantie & suivi</h4>
+                <p>
+                    Les garanties applicables dépendent des références et des marques.
+                    Toute demande liée à un défaut constaté est étudiée au cas par cas
+                    selon les conditions du fournisseur.
+                </p>
+            </div>
+
+            <div class="legal-block">
+                <h4>Confidentialité</h4>
+                <p>
+                    Document remis à titre commercial. Sa diffusion ou sa reproduction
+                    peut être soumise à accord préalable selon le cadre de consultation.
+                </p>
+            </div>
+
+            <div class="legal-block">
+                <h4>Mentions légales</h4>
+                <p>
+                    AriesGear — informations légales, coordonnées et mentions
+                    administratives à compléter selon la structure exploitante.
+                    Photos non contractuelles.
+                </p>
+            </div>
+        </div>
+
+        <div class="signature">
+            <p class="label-mono">Votre contact dédié</p>
+            <h3>
+                Parlons de votre
+                <span class="serif-italic">dotation.</span>
+            </h3>
+            <p>
+                Une question sur la composition, une adaptation à prévoir, ou un
+                besoin de devis chiffré ? Ce kit peut être ajusté selon votre site,
+                vos effectifs et vos contraintes d'usage.
+            </p>
+            <div class="signature-row">
+                <div></div>
+                <div class="contact">
+                    [PRÉNOM NOM]<br />
+                    [EMAIL]<br />
+                    [TÉLÉPHONE]
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="doc-footer">
+        <span>AriesGear — Document confidentiel</span>
+        <span>Page 05 / 05</span>
+    </footer>
+</article>
+
+</body>
+</html>
