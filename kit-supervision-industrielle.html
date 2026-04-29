@@ -128,14 +128,25 @@
           line-height: 1.7;
         }
         .cover-image {
-          margin-top: 28px;
-          width: 100%;
-          height: 95mm;
-          background: #1a1d24;
-          position: relative;
-          overflow: hidden;
+            margin-top: 28px;
+            width: 100%;
+            height: 95mm;
+            background: #f3f4f6;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
         }
-        .cover-image img { width: 100%; height: 100%; object-fit: cover; }
+
+        .cover-image img {
+            display: block;
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+        }
         .cover-image .placeholder {
           position: absolute; inset: 0;
           display: flex; align-items: center; justify-content: center;
@@ -462,13 +473,12 @@
     <header class="doc-header">
         <div class="logo">Aries<span>Gear</span></div>
         <div class="doc-meta">
-            Présentation de kit · Réf. <strong>KIT-PEL-03</strong> · 20 avril 2026
+            Présentation de kit · Réf. <strong>KIT-PEL-03</strong>
         </div>
     </header>
 
     <div class="cover">
         <div class="cover-top">
-            <div class="cover-ref">Kit professionnel · Supervision industrielle</div>
             <h1 class="cover-title">
                 Supervision Industrielle
                 <span class="serif-italic">une dotation pensée pour le terrain.</span>
@@ -481,7 +491,7 @@
             </p>
 
             <div class="cover-image">
-                <div class="placeholder">Photo de couverture du kit</div>
+                <img src="assets/kit-supervision-industrielle-personna.png" alt="Personna kit supervision industrielle">
             </div>
         </div>
 
@@ -616,39 +626,6 @@
     <footer class="doc-footer">
         <span>AriesGear — Présentation confidentielle</span>
         <span>Page 02</span>
-    </footer>
-</article>
-
-<!-- PAGE 3 -->
-<article class="page">
-    <header class="doc-header">
-        <div class="logo">Aries<span>Gear</span></div>
-        <div class="doc-meta">Supervision Industrielle · Vue d'ensemble</div>
-    </header>
-
-    <section class="block">
-        <div class="section-head">
-            <h2 class="section-title">
-                Le kit
-                <span class="serif-italic">en situation.</span>
-            </h2>
-            <p class="section-intro">
-                Visualisation du kit complet porté, en environnement représentatif.
-            </p>
-        </div>
-
-        <div class="kit-hero">
-            <img src="assets/kit-supervision-industrielle-personna.png" alt="Personna kit supervision industrielle">
-        </div>
-        <div class="kit-hero-caption">
-            <span>Kit Supervision Industrielle — composition complète</span>
-            <span>Photographie indicative</span>
-        </div>
-    </section>
-
-    <footer class="doc-footer">
-        <span>AriesGear — Présentation confidentielle</span>
-        <span>Page 03</span>
     </footer>
 </article>
 
