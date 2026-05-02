@@ -1,6 +1,7 @@
 const { chromium } = require('playwright');
 const path = require('path');
 const fs = require('fs');
+const { pathToFileURL } = require('url');
 
 function getArg(name, fallback = null) {
     const index = process.argv.indexOf(name);
@@ -46,9 +47,47 @@ function resolveOutputFile(inputPath) {
     return path.join(parsed.dir, `out/${parsed.name}.pdf`);
 }
 
+function ensureOutputDir(outputPath) {
+    const outputDir = path.dirname(outputPath);
+
+    if (!fs.existsSync(outputDir)) {
+        fs.mkdirSync(outputDir, { recursive: true });
+    }
+}
+
+async function inlineLocalCss(page, inputPath) {
+    const inputDir = path.dirname(inputPath);
+
+    const cssLinks = await page.$$eval('link[rel="stylesheet"]', links =>
+        links
+            .map(link => link.getAttribute('href'))
+            .filter(Boolean)
+            .filter(href => !href.startsWith('http://') && !href.startsWith('https://'))
+    );
+
+    for (const href of cssLinks) {
+        const cssPath = path.resolve(inputDir, href);
+
+        if (!fs.existsSync(cssPath)) {
+            console.warn(`CSS introuvable, ignoré : ${cssPath}`);
+            continue;
+        }
+
+        const cssContent = fs.readFileSync(cssPath, 'utf8');
+
+        await page.addStyleTag({
+            content: cssContent,
+        });
+
+        console.log(`CSS intégré : ${cssPath}`);
+    }
+}
+
 async function exportPdf() {
     const inputPath = resolveInputFile();
     const outputPath = resolveOutputFile(inputPath);
+
+    ensureOutputDir(outputPath);
 
     const browser = await chromium.launch();
 
@@ -61,11 +100,19 @@ async function exportPdf() {
             },
         });
 
-        await page.goto(`file://${inputPath}`, {
+        page.on('requestfailed', request => {
+            console.warn(`Ressource non chargée : ${request.url()}`);
+        });
+
+        await page.goto(pathToFileURL(inputPath).href, {
             waitUntil: 'networkidle',
         });
 
+        await inlineLocalCss(page, inputPath);
+
         await page.emulateMedia({ media: 'print' });
+
+        await page.evaluateHandle('document.fonts.ready');
 
         await page.pdf({
             path: outputPath,
